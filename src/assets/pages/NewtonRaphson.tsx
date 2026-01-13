@@ -1,13 +1,80 @@
 import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { evaluate, derivative } from 'mathjs';
 
 function NewtonRaphson() {
+    // 1. Define State
+  const [equation, setEquation] = useState<string>("x^2 - 4");
+  const [initialGuess, setInitialGuess] = useState<number>(0);
+  const [result, setResult] = useState<number | null>(null);
+  const [iteraciones, setIteraciones] = useState<number>(5);
+
+  // 2. The Logic Function
+  const calculate = () => {
+    try {
+      let x = initialGuess;
+      const iterations = 10;
+      
+      for (let i = 0; i < iterations; i++) {
+        // f(x)
+        const fx = evaluate(equation, { x });
+        // f'(x)
+        const dfx = derivative(equation, 'x').evaluate({ x });
+
+        if (dfx === 0) break; // Avoid division by zero
+        
+        x = x - fx / dfx;
+      }
+      
+      setResult(x);
+    } catch (error) {
+      alert("Error in equation format. Use 'x' as variable.");
+    }
+  };
+
   return (
-    <div className="calculator-container">
-      <h1>Método Newton Rhapson</h1>
-      <div className="information-container">
-        <p>Información sobre el método</p>
+    <>
+<div style={{ padding: '20px' }}>
+      <h2>Newton-Raphson Calculator</h2>
+      <p>Esta fórmula es para localizar raíces. "Sacar la raíz" de una función 
+        significa encontrar el valor de x que hace que la función sea igual a 
+        cero f(x) = 0. Entonces, dada la función que nos den, queremos saber 
+        qué número debe valer x para que salga 0.
+        </p>
+
+      
+      <div className="form-group">
+        <label>f(x): </label>
+        <input 
+          type="text" 
+          value={equation} 
+          onChange={(e) => setEquation(e.target.value)} 
+          placeholder="e.g. x^2 - 4"
+        />
       </div>
+
+      <div className="form-group">
+        <label>Valor inicial (x₀): </label>
+        <input 
+          type="number" 
+          value={initialGuess} 
+          onChange={(e) => setInitialGuess(Number(e.target.value))} 
+        />
+      </div>
+
+      <button onClick={calculate}>Calcular la raíz</button>
+
+      {result !== null && (
+        <div className="result">
+          <h3>Raíz aprox: {result.toFixed(6)}</h3>
+        </div>
+      )}
     </div>
+
+        <Link to="/">
+            <button>Home</button>
+        </Link>
+    </>
   );
 }
 
