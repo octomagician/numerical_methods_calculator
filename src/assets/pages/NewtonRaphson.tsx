@@ -5,7 +5,7 @@ import { evaluate, derivative } from 'mathjs';
 function NewtonRaphson() {
     // 1. Define State
   const [equation, setEquation] = useState<string>("x^2 - 4");
-  const [initialGuess, setInitialGuess] = useState<number>(0);
+  const [initialValue, setInitialValue] = useState<number>(0);
   const [result, setResult] = useState<number | null>(null);
   const [iteraciones, setIteraciones] = useState<number>(5);
   const [pasos, setPasos] = useState<number[]>([]);
@@ -13,7 +13,7 @@ function NewtonRaphson() {
   // 2. The Logic Function
   const calculate = () => {
     try {
-      let x = initialGuess;
+      let x = initialValue;
       const iterations = 10;
       const resultadoPaso: number[] = [];
 
@@ -60,8 +60,8 @@ function NewtonRaphson() {
         <label>Valor inicial (x₀): </label>
         <input 
           type="number" 
-          value={initialGuess} 
-          onChange={(e) => setInitialGuess(Number(e.target.value))} 
+          value={initialValue} 
+          onChange={(e) => setInitialValue(Number(e.target.value))} 
         />
       </div>
 
