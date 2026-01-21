@@ -8,6 +8,7 @@ function NewtonRaphson() {
   const [initialValue, setInitialValue] = useState<number>(0);
   const [result, setResult] = useState<number | null>(null);
   const [iterations, setIterations] = useState<number>(5);
+  const [errorThreshold, setErrorThreshold] = useState<number>(6);
   const [step, setStep] = useState<number[]>([]);
 
   // 2. The Logic Function
@@ -74,11 +75,20 @@ function NewtonRaphson() {
         />
       </div>
 
+      <div className="form-group">
+        <label>Error threshold: </label>
+        <input 
+          type="number" 
+          value={errorThreshold} 
+          onChange={(e) => setErrorThreshold(Number(e.target.value))} 
+        />
+      </div>
+
       <button onClick={calculate}>Solution</button>
 
       {result !== null && (
         <div className="result">
-          <h3>More close root of equation: {result.toFixed(6)}</h3>
+          <h3>More close root of equation: {result.toFixed(errorThreshold)}</h3>
         </div>
       )}
     </div>
@@ -86,7 +96,7 @@ function NewtonRaphson() {
     <div className="history">
       <h4>Iterations:</h4>
       {step.map((valor, index) => (
-        <p key={index}>Iteration {index}: x = {valor.toFixed(6)}</p>
+        <p key={index}>Iteration {index}: x = {valor.toFixed(errorThreshold)}</p>
       ))}
     </div>
 
