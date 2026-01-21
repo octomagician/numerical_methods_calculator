@@ -4,8 +4,8 @@ import { evaluate, derivative } from 'mathjs';
 
 function NewtonRaphson() {
     // 1. Define State
-  const [equation, setEquation] = useState<string>("x^2 - 4");
-  const [initialValue, setInitialValue] = useState<number>(0);
+  const [equation, setEquation] = useState<string>("x^10 - 1");
+  const [initialValue, setInitialValue] = useState<number>(0.5);
   const [result, setResult] = useState<number | null>(null);
   const [iterations, setIterations] = useState<number>(5);
   const [errorThreshold, setErrorThreshold] = useState<number>(6);
