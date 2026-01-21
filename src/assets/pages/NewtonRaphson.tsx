@@ -18,6 +18,7 @@ function NewtonRaphson() {
       const resultadoPaso: number[] = [];
 
       for (let i = 0; i < iterations; i++) {
+        resultadoPaso.push(x);
         // f(x)
         const fx = evaluate(equation, { x });
         // f'(x)
