@@ -14,10 +14,9 @@ function NewtonRaphson() {
   const calculate = () => {
     try {
       let x = initialValue;
-      const iterations = 10;
       const resultadoPaso: number[] = [];
 
-      for (let i = 0; i < iterations; i++) {
+      for (let i = 0; i < iteraciones; i++) {
         resultadoPaso.push(x);
         // f(x)
         const fx = evaluate(equation, { x });
@@ -63,6 +62,15 @@ function NewtonRaphson() {
           type="number" 
           value={initialValue} 
           onChange={(e) => setInitialValue(Number(e.target.value))} 
+        />
+      </div>
+
+      <div className="form-group">
+        <label>Cantidad de iteraciones: </label>
+        <input 
+          type="number" 
+          value={iteraciones} 
+          onChange={(e) => setIteraciones(Number(e.target.value))} 
         />
       </div>
 
