@@ -8,13 +8,15 @@ function NewtonRaphson() {
   const [initialGuess, setInitialGuess] = useState<number>(0);
   const [result, setResult] = useState<number | null>(null);
   const [iteraciones, setIteraciones] = useState<number>(5);
+  const [pasos, setPasos] = useState<number[]>([]);
 
   // 2. The Logic Function
   const calculate = () => {
     try {
       let x = initialGuess;
       const iterations = 10;
-      
+      const resultadoPaso: number[] = [];
+
       for (let i = 0; i < iterations; i++) {
         // f(x)
         const fx = evaluate(equation, { x });
@@ -27,6 +29,7 @@ function NewtonRaphson() {
       }
       
       setResult(x);
+      setPasos(resultadoPaso);
     } catch (error) {
       alert("Error in equation format. Use 'x' as variable.");
     }
@@ -69,6 +72,13 @@ function NewtonRaphson() {
           <h3>Raíz aprox: {result.toFixed(6)}</h3>
         </div>
       )}
+    </div>
+
+    <div className="historial">
+      <h4>Iteraciones:</h4>
+      {pasos.map((valor, index) => (
+        <p key={index}>Iteración {index}: x = {valor.toFixed(6)}</p>
+      ))}
     </div>
 
         <Link to="/">
