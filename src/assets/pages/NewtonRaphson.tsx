@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { evaluate, derivative } from 'mathjs';
+import  Plot  from 'react-plotly.js';
 
 function NewtonRaphson() {
-    // 1. Define State
   const [equation, setEquation] = useState<string>("x^10 - 1");
   const [initialValue, setInitialValue] = useState<number>(0.5);
   const [result, setResult] = useState<number | null>(null);
@@ -15,9 +15,8 @@ function NewtonRaphson() {
     dfx: number;
   }
   const [step, setStep] = useState<stepResult[]>([]);
+  const [chartData, setChartData] = useState<{x: number[], y: number[]}>({x: [], y: []});
 
-
-  // 2. The Logic Function
   const calculate = () => {
     try {
       let x = initialValue;
@@ -41,6 +40,15 @@ function NewtonRaphson() {
       
       setResult(x);
       setStep(currentStepResult);
+
+      const xValues: number[] = [];
+      const yValues: number[] = [];
+      for (let val = x - 5; val <= x + 5; val += 0.1) {
+        xValues.push(val);
+        yValues.push(evaluate(equation, { x: val }));
+      }
+      setChartData({ x: xValues, y: yValues });
+
     } catch (error) {
       alert("Error in equation format. Use 'x' as variable.");
     }
@@ -96,6 +104,38 @@ function NewtonRaphson() {
 
       <button onClick={calculate}>Solution</button>
 
+      {chartData.x.length > 0 && (
+        <div style={{ marginTop: '20px' }}>
+          <Plot
+            data={[
+              {
+                x: chartData.x,
+                y: chartData.y,
+                type: 'scatter',
+                mode: 'lines',
+                name: 'f(x)',
+                line: { color: 'blue' }
+              },
+              {
+                x: step.map(s => s.x),
+                y: step.map(s => s.fx),
+                type: 'scatter',
+                mode: 'markers',
+                name: 'Iteraciones',
+                marker: { color: 'red', size: 10 }
+              }
+            ]}
+            layout={{ 
+              title: { text:'Visualización de la Función y Raíz'},
+              xaxis: { title: { text:'x' }},
+              yaxis: { title: { text:'f(x)' }},
+              autosize: true 
+            }}
+            style={{ width: "100%", height: "400px" }}
+          />
+        </div>
+      )}
+
       {result !== null && (
         <div className="result">
           <h3>More close root of equation: {result.toFixed(errorThreshold)}</h3>
@@ -109,7 +149,7 @@ function NewtonRaphson() {
         <p key={index}>Iteration {index}: 
           x = {valor.x.toFixed(errorThreshold)}, 
           fx = {valor.fx}, 
-          dfx = {valor.dfx}, 
+          dfx = {valor.dfx}
         </p>
       ))}
     </div>
