@@ -26,15 +26,9 @@ function NewtonRaphson() {
         const fx = evaluate(equation, { x });
         const dfx = derivative(equation, 'x').evaluate({ x });
 
-        const thisStepResult: stepResult = {
-          x: x,
-          fx: fx,
-          dfx: dfx,
-        };
-
-        if (dfx === 0) break; // Avoid division by zero
+        if (dfx === 0) break;
         
-        currentStepResult.push(thisStepResult);
+        currentStepResult.push({ x, fx, dfx });
         x = x - fx / dfx;
       }
       
