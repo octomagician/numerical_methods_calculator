@@ -5,6 +5,17 @@ import  Plot  from 'react-plotly.js';
 
 function NewtonRaphson() {
   const [equation, setEquation] = useState<string>("x^10 - 1");
+  const [errorMensaje, setErrorMensaje] = useState<string | null>(null);
+  const handleEquationChange = (valor: string) => {
+    const regex = /^[x0-9+\-*/^().\s|a-z]+$/i;
+    if (valor === "" || regex.test(valor)) {
+      setEquation(valor);
+      setErrorMensaje(null);
+    } else {
+      setErrorMensaje("Only use 'x', numbers and/or operators (+, -, *, /, ^)");
+    }
+  };
+  
   const [initialValue, setInitialValue] = useState<number>(0.5);
   const [result, setResult] = useState<number | null>(null);
   const [iterations, setIterations] = useState<number>(5);
@@ -44,7 +55,7 @@ function NewtonRaphson() {
       setChartData({ x: xValues, y: yValues });
 
     } catch (error) {
-      alert("Error in equation format. Use 'x' as variable.");
+      alert("Error in equation format.");
     }
   };
 
@@ -64,9 +75,11 @@ function NewtonRaphson() {
         <input 
           type="text" 
           value={equation} 
-          onChange={(e) => setEquation(e.target.value)} 
+          onChange={(e) => handleEquationChange(e.target.value)} 
           placeholder="e.g. x^2 - 4"
+          style={{ borderColor: errorMensaje ? 'red' : 'initial' }}
         />
+        {errorMensaje && <p style={{ color: 'red', fontSize: '12px' }}>{errorMensaje}</p>}
       </div>
 
       <div className="form-group">
