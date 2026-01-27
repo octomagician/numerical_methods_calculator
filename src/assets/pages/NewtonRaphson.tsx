@@ -32,6 +32,7 @@ function NewtonRaphson() {
     try {
       let x = initialValue;
       const currentStepResult: stepResult[] = [];
+      const tolerance = Math.pow(10, -errorThreshold);
 
       for (let i = 0; i < iterations; i++) {
         const fx = evaluate(equation, { x });
@@ -40,7 +41,18 @@ function NewtonRaphson() {
         if (dfx === 0) break;
         
         currentStepResult.push({ x, fx, dfx });
-        x = x - fx / dfx;
+        const nextX = x - fx / dfx;
+
+        if (Math.abs(nextX - x) < tolerance) {
+        currentStepResult.push({ 
+          x: nextX, 
+          fx: evaluate(equation, { x: nextX }), 
+          dfx: derivative(equation, 'x').evaluate({ x: nextX }) 
+        });
+        x = nextX;
+        break; 
+      }
+      x = nextX;
       }
       
       setResult(x);
@@ -140,6 +152,18 @@ function NewtonRaphson() {
             }}
             style={{ width: "100%", height: "400px" }}
           />
+        </div>
+      )}
+
+      {result !== null && step.length < iterations && (
+        <div style={{ color: 'green', fontWeight: 'bold', marginTop: '10px' }}>
+          ✅ Reached on iteration {step.length}.
+        </div>
+      )}
+
+      {result !== null && step.length >= iterations && (
+        <div style={{ color: 'orange', marginTop: '10px' }}>
+          ⚠️ Reached stablished iteration without real convergence.
         </div>
       )}
 
