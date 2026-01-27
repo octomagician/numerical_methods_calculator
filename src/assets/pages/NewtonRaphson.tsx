@@ -9,28 +9,38 @@ function NewtonRaphson() {
   const [result, setResult] = useState<number | null>(null);
   const [iterations, setIterations] = useState<number>(5);
   const [errorThreshold, setErrorThreshold] = useState<number>(6);
-  const [step, setStep] = useState<number[]>([]);
+  interface stepResult {
+    x: number;
+    fx: number;
+    dfx: number;
+  }
+  const [step, setStep] = useState<stepResult[]>([]);
+
 
   // 2. The Logic Function
   const calculate = () => {
     try {
       let x = initialValue;
-      const stepResult: number[] = [];
+      const currentStepResult: stepResult[] = [];
 
       for (let i = 0; i < iterations; i++) {
-        stepResult.push(x);
-        // f(x)
         const fx = evaluate(equation, { x });
-        // f'(x)
         const dfx = derivative(equation, 'x').evaluate({ x });
+
+        const thisStepResult: stepResult = {
+          x: x,
+          fx: fx,
+          dfx: dfx,
+        };
 
         if (dfx === 0) break; // Avoid division by zero
         
+        currentStepResult.push(thisStepResult);
         x = x - fx / dfx;
       }
       
       setResult(x);
-      setStep(stepResult);
+      setStep(currentStepResult);
     } catch (error) {
       alert("Error in equation format. Use 'x' as variable.");
     }
@@ -38,7 +48,7 @@ function NewtonRaphson() {
 
   return (
     <>
-<div style={{ padding: '20px' }}>
+    <div style={{ padding: '20px' }}>
       <h2>Newton-Raphson Calculator</h2>
       <p>Find out the root of a non-linear equation.
         The Newton-Raphson is one of the fastest methods of finding roots of equations.
@@ -96,7 +106,11 @@ function NewtonRaphson() {
     <div className="history">
       <h4>Iterations:</h4>
       {step.map((valor, index) => (
-        <p key={index}>Iteration {index}: x = {valor.toFixed(errorThreshold)}</p>
+        <p key={index}>Iteration {index}: 
+          x = {valor.x.toFixed(errorThreshold)}, 
+          fx = {valor.fx}, 
+          dfx = {valor.dfx}, 
+        </p>
       ))}
     </div>
 
