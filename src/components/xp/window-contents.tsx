@@ -21,7 +21,7 @@ import {
   Users,
 } from "lucide-react"
 
-export function NewtonRhapsonContent() {
+export function MyComputerContent() {
   const drives = [
     { icon: <HardDrive className="w-10 h-10 text-gray-600" />, name: "Local Disk (C:)", space: "30 GB free of 80 GB" },
     { icon: <Disc className="w-10 h-10 text-gray-400" />, name: "CD Drive (D:)", space: "No disc" },

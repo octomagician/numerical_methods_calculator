@@ -6,18 +6,20 @@ import {
   FolderOpen,
   Globe,
   Trash2,
+  Palette,
 } from "lucide-react"
 import { XPWindow } from "./components/xp/window"
 import { Taskbar } from "./components/xp/taskbar"
 import { StartMenu } from "./components/xp/start-menu"
 import {
-  NewtonRhapsonContent,
+  MyComputerContent,
   MyDocumentsContent,
   InternetExplorerContent,
   OutlookContent,
   GamesContent,
   ControlPanelContent,
 } from "./components/xp/window-contents"
+import NewtonRaphson from "./pages/NewtonRaphson"
 
 interface OpenWindow {
   id: string
@@ -27,16 +29,17 @@ interface OpenWindow {
 }
 
 const desktopIcons = [
-  { id: "newton_rhapson", title: "Newton Rhapson", icon: <Monitor className="w-8 h-8 text-[#f4d03f]" /> },
+  { id: "mycomputer", title: "My Computer", icon: <Monitor className="w-8 h-8 text-[#f4d03f]" /> },
   { id: "documents", title: "My Documents", icon: <FolderOpen className="w-8 h-8 text-[#f4d03f]" /> },
   { id: "internet", title: "Internet Explorer", icon: <Globe className="w-8 h-8 text-[#00bfff]" /> },
   { id: "trash", title: "Recycle Bin", icon: <Trash2 className="w-8 h-8 text-gray-400" /> },
+  { id: "newton_rhapson", title: "Newton Rhapson", icon: <Palette className="w-8 h-8 text-gray-400" /> },
 ]
 
 function getWindowContent(id: string) {
   switch (id) {
-    case "newton_rhapson":
-      return <NewtonRhapsonContent />
+    case "mycomputer":
+      return <MyComputerContent />
     case "documents":
       return <MyDocumentsContent />
     case "internet":
@@ -47,6 +50,8 @@ function getWindowContent(id: string) {
       return <GamesContent />
     case "settings":
       return <ControlPanelContent />
+    case "newton_rhapson":
+      return <NewtonRaphson />
     default:
       return <div className="p-4 text-gray-500">Content not available</div>
   }
