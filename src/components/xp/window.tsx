@@ -70,7 +70,7 @@ export function XPWindow({
   return (
     <div
       ref={windowRef}
-      className={`absolute flex flex-col shadow-2xl ${isMaximized ? "inset-0 bottom-10" : "w-[500px] h-[350px]"}`}
+      className={`absolute flex flex-col shadow-2xl ${isMaximized ? "inset-0 bottom-10" : "w-[1000px] h-[500px]"}`}
       style={
         isMaximized
           ? { zIndex: isActive ? 50 : 40 }

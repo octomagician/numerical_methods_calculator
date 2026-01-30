@@ -1,6 +1,7 @@
 import React from "react"
 
-import { useState, useCallback } from "react"
+import { useLocation, useNavigate } from "react-router-dom"
+import { useState, useCallback, useEffect } from "react"
 import {
   Monitor,
   FolderOpen,
@@ -61,6 +62,8 @@ export default function WindowsXPDesktop() {
   const [openWindows, setOpenWindows] = useState<OpenWindow[]>([])
   const [activeWindow, setActiveWindow] = useState<string | null>(null)
   const [isStartOpen, setIsStartOpen] = useState(false)
+  const location = useLocation();
+  const navigate = useNavigate()
 
   const openWindow = useCallback((id: string, title: string, icon: React.ReactNode) => {
     const existingWindow = openWindows.find((w) => w.id === id)
@@ -78,7 +81,19 @@ export default function WindowsXPDesktop() {
     }
     setOpenWindows((prev) => [...prev, newWindow])
     setActiveWindow(id)
+
+    /*
+    if (newWindow.id === 'newton_rhapson') {
+      openWindow('newton_rhapson', 'Calculadora Newton-Raphson', <Palette className="w-8 h-8" />)
+    } else {}*/
+
   }, [openWindows])
+
+  useEffect(() => {
+    if (location.pathname === '/newton') {
+      openWindow('newton_rhapson', 'Calculadora Newton-Raphson', <Palette className="w-8 h-8" />)
+    }
+  }, [location.pathname])
 
   const closeWindow = useCallback((id: string) => {
     setOpenWindows((prev) => prev.filter((w) => w.id !== id))
