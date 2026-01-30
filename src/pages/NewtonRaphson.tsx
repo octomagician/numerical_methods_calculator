@@ -1,9 +1,8 @@
-import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { evaluate, derivative } from 'mathjs';
 import  Plot  from 'react-plotly.js';
 
-function NewtonRaphson() {
+export default function NewtonRaphson() {
   const [equation, setEquation] = useState<string>("x^10 - 1");
   const [errorMensaje, setErrorMensaje] = useState<string | null>(null);
   const handleEquationChange = (valor: string) => {
@@ -73,123 +72,124 @@ function NewtonRaphson() {
 
   return (
     <>
-    <div style={{ padding: '20px' }}>
-      <h2>Newton-Raphson Calculator</h2>
-      <p>Find out the root of a non-linear equation.
-        The Newton-Raphson is one of the fastest methods of finding roots of equations.
-        This method requires only one initial guess and thus belongs to the open bracket category. The initial guess needs to be near the solution otherwise the method may not converge.
-        This method requires the analytical derivative of the function. We can also approximate the derivative of the function with numerical calculation but the results will be inferior.
-        </p>
+      <div style={{ padding: '20px' }}>
+        <h2>Newton-Raphson Calculator</h2>
+        <p>Find out the root of a non-linear equation.
+          The Newton-Raphson is one of the fastest methods of finding roots of equations.
+          This method requires only one initial guess and thus belongs to the open bracket category. The initial guess needs to be near the solution otherwise the method may not converge.
+          This method requires the analytical derivative of the function. We can also approximate the derivative of the function with numerical calculation but the results will be inferior.
+          </p>
 
-      
-      <div className="form-group">
-        <label>f(x): </label>
-        <input 
-          type="text" 
-          value={equation} 
-          onChange={(e) => handleEquationChange(e.target.value)} 
-          placeholder="e.g. x^2 - 4"
-          style={{ borderColor: errorMensaje ? 'red' : 'initial' }}
-        />
-        {errorMensaje && <p style={{ color: 'red', fontSize: '12px' }}>{errorMensaje}</p>}
-      </div>
+        
+        <div className="form-group">
+          <label>f(x): </label>
+          <input 
+            type="text" 
+            value={equation} 
+            onChange={(e) => handleEquationChange(e.target.value)} 
+            placeholder="e.g. x^2 - 4"
+            style={{ borderColor: errorMensaje ? 'red' : 'initial' }}
+          />
+          {errorMensaje && <p style={{ color: 'red', fontSize: '12px' }}>{errorMensaje}</p>}
+        </div>
 
-      <div className="form-group">
-        <label>Initial value (x₀): </label>
-        <input 
-          type="number" 
-          value={initialValue} 
-          onChange={(e) => setInitialValue(Number(e.target.value))} 
-        />
-      </div>
-
-      <div className="form-group">
-        <label>Amount of iterations: </label>
-        <input 
-          type="number" 
-          value={iterations} 
-          onChange={(e) => setIterations(Number(e.target.value))} 
-        />
-      </div>
-
-      <div className="form-group">
-        <label>Error threshold: </label>
-        <input 
-          type="number" 
-          value={errorThreshold} 
-          onChange={(e) => setErrorThreshold(Number(e.target.value))} 
-        />
-      </div>
-
-      <button onClick={calculate}>Solution</button>
-
-      {chartData.x.length > 0 && (
-        <div style={{ marginTop: '20px' }}>
-          <Plot
-            data={[
-              {
-                x: chartData.x,
-                y: chartData.y,
-                type: 'scatter',
-                mode: 'lines',
-                name: 'f(x)',
-                line: { color: 'blue' }
-              },
-              {
-                x: step.map(s => s.x),
-                y: step.map(s => s.fx),
-                type: 'scatter',
-                mode: 'markers',
-                name: 'Iteraciones',
-                marker: { color: 'red', size: 10 }
-              }
-            ]}
-            layout={{ 
-              title: { text:'Visualización de la Función y Raíz'},
-              xaxis: { title: { text:'x' }},
-              yaxis: { title: { text:'f(x)' }},
-              autosize: true 
-            }}
-            style={{ width: "100%", height: "400px" }}
+        <div className="form-group">
+          <label>Initial value (x₀): </label>
+          <input 
+            type="number" 
+            value={initialValue} 
+            onChange={(e) => setInitialValue(Number(e.target.value))} 
           />
         </div>
-      )}
 
-      {result !== null && step.length < iterations && (
-        <div style={{ color: 'green', fontWeight: 'bold', marginTop: '10px' }}>
-          ✅ Reached on iteration {step.length}.
+        <div className="form-group">
+          <label>Amount of iterations: </label>
+          <input 
+            type="number" 
+            value={iterations} 
+            onChange={(e) => setIterations(Number(e.target.value))} 
+          />
         </div>
-      )}
 
-      {result !== null && step.length >= iterations && (
-        <div style={{ color: 'orange', marginTop: '10px' }}>
-          ⚠️ Reached stablished iteration without real convergence.
+        <div className="form-group">
+          <label>Error threshold: </label>
+          <input 
+            type="number" 
+            value={errorThreshold} 
+            onChange={(e) => setErrorThreshold(Number(e.target.value))} 
+          />
         </div>
-      )}
 
-      {result !== null && (
-        <div className="result">
-          <h3>More close root of equation: {result.toFixed(errorThreshold)}</h3>
-        </div>
-      )}
-    </div>
+        <button onClick={calculate}>Solution</button>
 
-    <div className="history">
-      <h4>Iterations:</h4>
-      {step.map((valor, index) => (
-        <p key={index}>Iteration {index}: 
-          x = {valor.x.toFixed(errorThreshold)}, 
-          fx = {valor.fx}, 
-          dfx = {valor.dfx}
-        </p>
-      ))}
-    </div>
+        {chartData.x.length > 0 && (
+          <div style={{ marginTop: '20px' }}>
+            <Plot
+              data={[
+                {
+                  x: chartData.x,
+                  y: chartData.y,
+                  type: 'scatter',
+                  mode: 'lines',
+                  name: 'f(x)',
+                  line: { color: 'blue' }
+                },
+                {
+                  x: step.map(s => s.x),
+                  y: step.map(s => s.fx),
+                  type: 'scatter',
+                  mode: 'markers',
+                  name: 'Iterations',
+                  marker: { color: 'red', size: 10 }
+                }
+              ]}
+              layout={{ 
+                title: { text:'Function and root'},
+                xaxis: { title: { text:'x' }},
+                yaxis: { title: { text:'f(x)' }},
+                autosize: true 
+              }}
+              style={{ width: "100%", height: "400px" }}
+            />
+          </div>
+        )}
 
-        <Link to="/">
-            <button>Home</button>
-        </Link>
+        {result !== null && step.length < iterations && (
+          <div style={{ color: 'green', fontWeight: 'bold', marginTop: '10px' }}>
+            ✅ Reached on iteration {step.length}.
+          </div>
+        )}
+
+        {result !== null && step.length >= iterations && (
+          <div style={{ color: 'orange', marginTop: '10px' }}>
+            ⚠️ Reached stablished iteration without real convergence.
+          </div>
+        )}
+
+        {result !== null && (
+          <div className="result">
+            <h3>More close root of equation: {result.toFixed(errorThreshold)}</h3>
+          </div>
+        )}
+      </div>
+
+      <table className="history"> 
+        <h4>Iterations:</h4>
+        <tr>
+          <th>i</th>
+          <th>x</th>
+          <th>fx</th>
+          <th>dfx</th>
+        </tr>
+        {step.map((valor, index) => (
+          <tr key={index}>
+            <td>{index}</td>
+            <td>{valor.x.toFixed(errorThreshold)}</td>
+            <td>{valor.fx}</td>
+            <td>{valor.dfx}</td>
+          </tr>
+        ))}
+      </table>
     </>
   );
 }
-
-export default NewtonRaphson;
