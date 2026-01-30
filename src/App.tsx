@@ -20,7 +20,7 @@ import {
   GamesContent,
   ControlPanelContent,
 } from "./components/xp/window-contents"
-import NewtonRaphson from "./pages/NewtonRaphson"
+import NewtonRaphson from "./components/xp/NewtonRaphson"
 
 interface OpenWindow {
   id: string
@@ -63,7 +63,6 @@ export default function WindowsXPDesktop() {
   const [activeWindow, setActiveWindow] = useState<string | null>(null)
   const [isStartOpen, setIsStartOpen] = useState(false)
   const location = useLocation();
-  const navigate = useNavigate()
 
   const openWindow = useCallback((id: string, title: string, icon: React.ReactNode) => {
     const existingWindow = openWindows.find((w) => w.id === id)
