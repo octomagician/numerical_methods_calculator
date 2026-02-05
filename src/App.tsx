@@ -113,7 +113,7 @@ export default function WindowsXPDesktop() {
     <div
       className="h-screen w-screen overflow-hidden relative"
       style={{
-        backgroundImage: "url('/xp-bliss.jpg')",
+        backgroundImage: "url('xp-bliss.jpg')",
         backgroundSize: "cover",
         backgroundPosition: "center",
       }}
