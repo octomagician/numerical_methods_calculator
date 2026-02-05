@@ -19,8 +19,8 @@ import {
   OutlookContent,
   GamesContent,
   ControlPanelContent,
-} from "./components/xp/window-contents"
-import NewtonRaphson from "./components/xp/NewtonRaphson"
+} from "./components/window-contents/window-contents"
+import NewtonRaphson from "./components/window-contents/NewtonRaphson"
 
 interface OpenWindow {
   id: string
