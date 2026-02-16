@@ -27,7 +27,7 @@ export function XPWindow({
   const [position, setPosition] = useState(initialPosition)
   const [isDragging, setIsDragging] = useState(false)
   const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 })
-  const [isMaximized, setIsMaximized] = useState(false)
+  const [isMaximized, setIsMaximized] = useState(true)
   const windowRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
