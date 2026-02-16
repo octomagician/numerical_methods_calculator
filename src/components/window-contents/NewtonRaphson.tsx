@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { evaluate, derivative } from 'mathjs';
 import  Plot  from 'react-plotly.js';
 import { Lightbulb } from 'lucide-react';
+import MathInput from '../math/MathInput';
 
 export default function NewtonRaphson() {
   const [equation, setEquation] = useState<string>("x^10 - 1");
@@ -84,66 +85,41 @@ export default function NewtonRaphson() {
           </p>
 
         
-        <div className="flex items-center gap-2 mb-6 text-lg">
-          <span className="font-serif italic">y = f(x) = </span>
-          <div className="relative">
-              <input 
-                type="text" 
-                value={equation} 
-                onChange={(e) => handleEquationChange(e.target.value)} 
-                placeholder="e.g. x^2 - 4"
-                className={`border rounded px-3 py-1 font-serif text-gray-800 
-                  focus:outline-none focus:ring-1 focus:ring-gray-400 w-64 shadow-sm 
-                  ${errorMessage ? 'border-red-500' : 'border-gray-300'}`}
-              />
-            {errorMessage && <p className="absolute text-red-500 text-xs top-full mt-1 w-64">{errorMessage}</p>}
-          </div>
-        </div>
+      <MathInput 
+        label="y = f(x)" 
+        italicLabel={true}
+        value={equation} 
+        onChange={handleEquationChange} 
+        error={errorMessage}
+        placeholder="e.g. x^2 - 4"
+      />
 
-        <div className="flex flex-wrap gap-8 items-end mb-6">
-          <div className="flex items-center gap-2">
-            <label className="text-gray-800">Initial value <span className="font-serif italic">x₀</span> = </label>
-            <input 
-              type="number" 
-              value={initialValue} 
-              onChange={(e) => setInitialValue(Number(e.target.value))}
-              className="border border-gray-300 rounded px-2 py-1 w-24 
-              focus:outline-none focus:border-gray-500 text-center 
-              shadow-sm"
-            />
-          </div>
-          
-        </div>
+      <MathInput 
+        label="x₀"
+        explanation="Initial value" 
+        italicLabel={true}
+        type="number"
+        value={initialValue} 
+        onChange={(val) => setInitialValue(Number(val))} 
+      />
 
-        <div className="flex flex-wrap gap-8 items-end mb-6">
-          <div className="flex items-center gap-2">
-            <label className="text-gray-800">Amount of iterations = </label>
-            <input 
-              type="number" 
-              value={iterations} 
-              onChange={(e) => setIterations(Number(e.target.value))}
-              className="border border-gray-300 rounded px-2 py-1 w-24 
-              focus:outline-none focus:border-gray-500 text-center 
-              shadow-sm" 
-            />
-          </div>
-        </div>
+      <MathInput 
+        label="i"
+        explanation= "Amount of iterations"
+        italicLabel={false}
+        type="number"
+        value={iterations} 
+        onChange={(e) => setIterations(Number(e))}
+      />
 
-        <div className="flex flex-wrap gap-8 items-end mb-6">
-          <div className="flex items-center gap-2">
-            <label>Error threshold: </label>
-            <input 
-              type="number" 
-              value={errorThreshold} 
-              onChange={(e) => setErrorThreshold(Number(e.target.value))}
-              className="border border-gray-300 rounded px-2 py-1 w-24 
-              focus:outline-none focus:border-gray-500 text-center 
-              shadow-sm"  
-            />
-          </div>
-        </div>
-
-        
+      <MathInput 
+        label="e"
+        explanation= "Error threshold"
+        italicLabel={false}
+        type="number"
+        value={errorThreshold} 
+        onChange={(e) => setErrorThreshold(Number(e))}
+      />
 
         <button onClick={calculate}
         className="bg-gray-100 hover:bg-gray-200 text-gray-800 
