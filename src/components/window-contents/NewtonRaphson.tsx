@@ -4,6 +4,7 @@ import  Plot  from 'react-plotly.js';
 import { Lightbulb } from 'lucide-react';
 import MathInput from '../math/MathInput';
 import { useMathValidation } from '../../hooks/useMathValidation';
+import ResultsTable from '../math/ResultsTable';
 
 export default function NewtonRaphson() {
   const { equation, errorMessage, setEquation } = useMathValidation("x^10 - 1");
@@ -18,6 +19,12 @@ export default function NewtonRaphson() {
   }
   const [step, setStep] = useState<stepResult[]>([]);
   const [chartData, setChartData] = useState<{x: number[], y: number[]}>({x: [], y: []});
+  const columns = [
+    { header: 'i', key: 'i', render: (_: any, idx: number) => idx + 1 },
+    { header: 'x', key: 'x', render: (val: number) => val.toFixed(errorThreshold) },
+    { header: 'f(x)', key: 'fx' },
+    { header: 'f\'(x)', key: 'dfx' }
+  ];
 
   const calculate = () => {
     try {
@@ -75,50 +82,50 @@ export default function NewtonRaphson() {
           </p>
 
         
-      <MathInput 
-        label="y = f(x)" 
-        italicLabel={true}
-        value={equation} 
-        onChange={setEquation} 
-        error={errorMessage}
-        placeholder="e.g. x^2 - 4"
-      />
+        <MathInput 
+          label="y = f(x)" 
+          italicLabel={true}
+          value={equation} 
+          onChange={setEquation} 
+          error={errorMessage}
+          placeholder="e.g. x^2 - 4"
+        />
 
-      <MathInput 
-        label="x₀"
-        explanation="Initial value" 
-        italicLabel={true}
-        type="number"
-        value={initialValue} 
-        onChange={(val) => setInitialValue(Number(val))} 
-      />
+        <MathInput 
+          label="x₀"
+          explanation="Initial value" 
+          italicLabel={true}
+          type="number"
+          value={initialValue} 
+          onChange={(val) => setInitialValue(Number(val))} 
+        />
 
-      <MathInput 
-        label="i"
-        explanation= "Amount of iterations"
-        italicLabel={false}
-        type="number"
-        value={iterations} 
-        onChange={(e) => setIterations(Number(e))}
-      />
+        <MathInput 
+          label="i"
+          explanation= "Amount of iterations"
+          italicLabel={false}
+          type="number"
+          value={iterations} 
+          onChange={(e) => setIterations(Number(e))}
+        />
 
-      <MathInput 
-        label="e"
-        explanation= "Error threshold"
-        italicLabel={false}
-        type="number"
-        value={errorThreshold} 
-        onChange={(e) => setErrorThreshold(Number(e))}
-      />
+        <MathInput 
+          label="e"
+          explanation= "Error threshold"
+          italicLabel={false}
+          type="number"
+          value={errorThreshold} 
+          onChange={(e) => setErrorThreshold(Number(e))}
+        />
 
-        <button onClick={calculate}
-        className="bg-gray-100 hover:bg-gray-200 text-gray-800 
-        font-semibold py-1.5 px-4 border border-gray-300 rounded 
-        shadow-sm inline-flex items-center gap-2 transition-colors">
-          <Lightbulb size={18} className="text-gray-600" />Solution
-        </button>
+          <button onClick={calculate}
+          className="bg-gray-100 hover:bg-gray-200 text-gray-800 
+          font-semibold py-1.5 px-4 border border-gray-300 rounded 
+          shadow-sm inline-flex items-center gap-2 transition-colors">
+            <Lightbulb size={18} className="text-gray-600" />Solution
+          </button>
 
-      {/* Graphic ---------------------------------------- */}
+        {/* Graphic ---------------------------------------- */}
 
         {chartData.x.length > 0 && (
           <div className="mt-8 border border-gray-200 rounded p-1 shadow-sm">
@@ -156,7 +163,7 @@ export default function NewtonRaphson() {
           </div>
         )}
 
-      {/* Results section ---------------------------------------- */}
+        {/* Results section ---------------------------------------- */}
 
         {result !== null && step.length < iterations && (
           <p className="text-green-700 bg-green-50 p-2 rounded border border-green-200 inline-block">
@@ -180,36 +187,10 @@ export default function NewtonRaphson() {
 
       {/* Table ---------------------------------------- */}
 
-      <div className="overflow-x-auto border border-gray-300 rounded-sm">
-        <table className="w-full text-left border-collapse">
-          <thead>
-            <tr className="bg-gray-50 border-b border-gray-300">
-              <th className="p-3 font-serif italic text-gray-700 font-medium border-r border-gray-200 w-16 text-center">
-                i</th>
-              <th className="p-3 font-serif italic text-gray-700 font-medium border-r border-gray-200 w-16 text-center">
-                x</th>
-              <th className="p-3 font-serif italic text-gray-700 font-medium border-r border-gray-200 w-16 text-center">
-                fx</th>
-              <th className="p-3 font-serif italic text-gray-700 font-medium border-r border-gray-200 w-16 text-center">
-                dfx</th>
-            </tr>
-          </thead>
-          <tbody>
-            {step.map((valor, index) => (
-              <tr key={index} className="border-b border-gray-200 hover:bg-gray-50 text-sm">
-                <td className="p-3 border-r border-gray-200 text-center text-gray-500">
-                  {index + 1}</td>
-                <td className="p-3 border-r border-gray-200 text-center text-gray-500">
-                  {valor.x.toFixed(errorThreshold)}</td>
-                <td className="p-3 border-r border-gray-200 text-center text-gray-500">
-                  {valor.fx}</td>
-                <td className="p-3 border-r border-gray-200 text-center text-gray-500">
-                  {valor.dfx}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <ResultsTable 
+        data={step} 
+        columns={columns} 
+      />
     </>
   );
 }
