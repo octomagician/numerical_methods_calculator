@@ -3,20 +3,10 @@ import { evaluate, derivative } from 'mathjs';
 import  Plot  from 'react-plotly.js';
 import { Lightbulb } from 'lucide-react';
 import MathInput from '../math/MathInput';
+import { useMathValidation } from '../../hooks/useMathValidation';
 
 export default function NewtonRaphson() {
-  const [equation, setEquation] = useState<string>("x^10 - 1");
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const handleEquationChange = (valor: string) => {
-    const regex = /^[x0-9+\-*/^().\s|a-z]+$/i;
-    if (valor === "" || regex.test(valor)) {
-      setEquation(valor);
-      setErrorMessage(null);
-    } else {
-      setErrorMessage("Only use 'x', numbers and/or operators (+, -, *, /, ^)");
-    }
-  };
-  
+  const { equation, errorMessage, setEquation } = useMathValidation("x^10 - 1");
   const [initialValue, setInitialValue] = useState<number>(0.5);
   const [result, setResult] = useState<number | null>(null);
   const [iterations, setIterations] = useState<number>(50);
@@ -89,7 +79,7 @@ export default function NewtonRaphson() {
         label="y = f(x)" 
         italicLabel={true}
         value={equation} 
-        onChange={handleEquationChange} 
+        onChange={setEquation} 
         error={errorMessage}
         placeholder="e.g. x^2 - 4"
       />
