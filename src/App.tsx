@@ -6,7 +6,6 @@ import {
   Monitor,
   FolderOpen,
   Globe,
-  Trash2,
   Palette,
 } from "lucide-react"
 import { XPWindow } from "./components/xp/window"
