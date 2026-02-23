@@ -22,6 +22,7 @@ import {
 } from "./components/window-contents/window-contents"
 import NewtonRaphson from "./components/window-contents/NewtonRaphson"
 import EulerMejorado from "./components/window-contents/EulerMejorado"
+import RungeKutta from "./components/window-contents/RungeKutta"
 
 interface OpenWindow {
   id: string
@@ -35,8 +36,9 @@ const desktopIcons = [
   { id: "documents", title: "My Documents", icon: <FolderOpen className="w-8 h-8 text-[#f4d03f]" /> },
   { id: "internet", title: "Internet Explorer", icon: <Globe className="w-8 h-8 text-[#00bfff]" /> },
   { id: "trash", title: "Recycle Bin", icon: <Trash2 className="w-8 h-8 text-gray-400" /> }*/},
-  { id: "newton_rhapson", title: "Newton Rhapson", icon: <Globe className="w-8 h-8 text-gray-400" /> },
-  { id: "euler_mejorado", title: "Euler mejorado", icon: <Monitor className="w-8 h-8 text-gray-400" /> },
+  { id: "newton_rhapson", title: "Newton Rhapson", icon: <Globe className="w-8 h-8 text-[#00bfff]" /> },
+  { id: "euler_mejorado", title: "Improved Euler", icon: <Monitor className="w-8 h-8 text-[#f4d03f]" /> },
+  { id: "runge_kutta", title: "Runge Kutta", icon: <FolderOpen className="w-8 h-8 text-[#f4d03f]" /> },
 ]
 
 function getWindowContent(id: string) {
@@ -57,6 +59,8 @@ function getWindowContent(id: string) {
       return <NewtonRaphson />
     case "euler_mejorado":
       return <EulerMejorado />
+    case "runge_kutta":
+      return <RungeKutta />
     default:
       return <div className="p-4 text-gray-500">Content not available</div>
   }
