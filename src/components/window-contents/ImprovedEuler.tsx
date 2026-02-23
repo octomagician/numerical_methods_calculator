@@ -6,7 +6,7 @@ import MathInput from '../math/MathInput';
 import { useMathValidation } from '../../hooks/useMathValidation';
 import ResultsTable from '../math/ResultsTable';
 
-export default function EulerMejorado() {
+export default function ImprovedEuler() {
   // 1. Estados iniciales (Ecuación diferencial y parámetros)
   const { equation, errorMessage, setEquation } = useMathValidation("x + y");
   const [x0, setX0] = useState<number>(0);

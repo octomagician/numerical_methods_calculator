@@ -21,7 +21,7 @@ import {
   ControlPanelContent,
 } from "./components/window-contents/window-contents"
 import NewtonRaphson from "./components/window-contents/NewtonRaphson"
-import EulerMejorado from "./components/window-contents/EulerMejorado"
+import ImprovedEuler from "./components/window-contents/ImprovedEuler"
 import RungeKutta from "./components/window-contents/RungeKutta"
 
 interface OpenWindow {
@@ -37,7 +37,7 @@ const desktopIcons = [
   { id: "internet", title: "Internet Explorer", icon: <Globe className="w-8 h-8 text-[#00bfff]" /> },
   { id: "trash", title: "Recycle Bin", icon: <Trash2 className="w-8 h-8 text-gray-400" /> }*/},
   { id: "newton_rhapson", title: "Newton Rhapson", icon: <Globe className="w-8 h-8 text-[#00bfff]" /> },
-  { id: "euler_mejorado", title: "Improved Euler", icon: <Monitor className="w-8 h-8 text-[#f4d03f]" /> },
+  { id: "improved_euler", title: "Improved Euler", icon: <Monitor className="w-8 h-8 text-[#f4d03f]" /> },
   { id: "runge_kutta", title: "Runge Kutta", icon: <FolderOpen className="w-8 h-8 text-[#f4d03f]" /> },
 ]
 
@@ -57,8 +57,8 @@ function getWindowContent(id: string) {
       return <ControlPanelContent />
     case "newton_rhapson":
       return <NewtonRaphson />
-    case "euler_mejorado":
-      return <EulerMejorado />
+    case "improved_euler":
+      return <ImprovedEuler />
     case "runge_kutta":
       return <RungeKutta />
     default:
