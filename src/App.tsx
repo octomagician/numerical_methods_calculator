@@ -1,24 +1,15 @@
 import React from "react"
 
-import { useLocation, useNavigate } from "react-router-dom"
-import { useState, useCallback, useEffect } from "react"
+import { useLocation } from "react-router-dom"
+import { useState, useCallback } from "react"
 import {
   Monitor,
   FolderOpen,
   Globe,
-  Palette,
 } from "lucide-react"
 import { XPWindow } from "./components/xp/window"
 import { Taskbar } from "./components/xp/taskbar"
 import { StartMenu } from "./components/xp/start-menu"
-import {
-  MyComputerContent,
-  MyDocumentsContent,
-  InternetExplorerContent,
-  OutlookContent,
-  GamesContent,
-  ControlPanelContent,
-} from "./components/window-contents/window-contents"
 import NewtonRaphson from "./components/window-contents/NewtonRaphson"
 import ImprovedEuler from "./components/window-contents/ImprovedEuler"
 import RungeKutta from "./components/window-contents/RungeKutta"
@@ -31,10 +22,6 @@ interface OpenWindow {
 }
 
 const desktopIcons = [
-  {/*{ id: "mycomputer", title: "My Computer", icon: <Monitor className="w-8 h-8 text-[#f4d03f]" /> },
-  { id: "documents", title: "My Documents", icon: <FolderOpen className="w-8 h-8 text-[#f4d03f]" /> },
-  { id: "internet", title: "Internet Explorer", icon: <Globe className="w-8 h-8 text-[#00bfff]" /> },
-  { id: "trash", title: "Recycle Bin", icon: <Trash2 className="w-8 h-8 text-gray-400" /> }*/},
   { id: "newton_rhapson", title: "Newton Rhapson", icon: <Globe className="w-8 h-8 text-[#00bfff]" /> },
   { id: "improved_euler", title: "Improved Euler", icon: <Monitor className="w-8 h-8 text-[#f4d03f]" /> },
   { id: "runge_kutta", title: "Runge Kutta", icon: <FolderOpen className="w-8 h-8 text-[#f4d03f]" /> },
@@ -42,18 +29,6 @@ const desktopIcons = [
 
 function getWindowContent(id: string) {
   switch (id) {
-    case "mycomputer":
-      return <MyComputerContent />
-    case "documents":
-      return <MyDocumentsContent />
-    case "internet":
-      return <InternetExplorerContent />
-    case "email":
-      return <OutlookContent />
-    case "games":
-      return <GamesContent />
-    case "settings":
-      return <ControlPanelContent />
     case "newton_rhapson":
       return <NewtonRaphson />
     case "improved_euler":
@@ -69,7 +44,6 @@ export default function WindowsXPDesktop() {
   const [openWindows, setOpenWindows] = useState<OpenWindow[]>([])
   const [activeWindow, setActiveWindow] = useState<string | null>(null)
   const [isStartOpen, setIsStartOpen] = useState(false)
-  const location = useLocation();
 
   const openWindow = useCallback((id: string, title: string, icon: React.ReactNode) => {
     const existingWindow = openWindows.find((w) => w.id === id)
@@ -89,12 +63,6 @@ export default function WindowsXPDesktop() {
     setActiveWindow(id)
 
   }, [openWindows])
-
-  useEffect(() => {
-    if (location.pathname === '/newton') {
-      openWindow('newton_rhapson', 'Calculadora Newton-Raphson', <Palette className="w-8 h-8" />)
-    }
-  }, [location.pathname])
 
   const closeWindow = useCallback((id: string) => {
     setOpenWindows((prev) => prev.filter((w) => w.id !== id))

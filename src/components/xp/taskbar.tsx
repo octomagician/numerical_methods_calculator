@@ -117,7 +117,7 @@ export const taskbarApps = [
   {
     id: "internet",
     title: "Internet Explorer",
-    icon: <Globe className="w-full h-full text-[#00bfff]" />,
+    icon: <Globe className="w-4 h-4 text-[#00bfff]" />,
   },
   {
     id: "email",
