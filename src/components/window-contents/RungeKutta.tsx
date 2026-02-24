@@ -27,7 +27,6 @@ export default function RungeKutta() {
   const [step, setStep] = useState<stepResult[]>([]);
   const [chartData, setChartData] = useState<{ x: number[], y: number[] }>({ x: [], y: [] });
 
-  // Agregamos las 4 k a las columnas de la tabla
   const columns = [
     { header: 'i', key: 'i', render: (_: any, idx: number) => idx },
     { header: 'x', key: 'x', render: (val: number) => val.toFixed(errorThreshold) },
@@ -55,13 +54,11 @@ export default function RungeKutta() {
 
       while ((h > 0 && currentX <= xf + h/2) || (h < 0 && currentX >= xf - h/2)) {
         
-        // 1. Calculamos las 4 pendientes (k1, k2, k3, k4)
         const k1 = evaluate(equation, { x: currentX, y: currentY });
         const k2 = evaluate(equation, { x: currentX + h / 2, y: currentY + (h / 2) * k1 });
         const k3 = evaluate(equation, { x: currentX + h / 2, y: currentY + (h / 2) * k2 });
         const k4 = evaluate(equation, { x: currentX + h, y: currentY + h * k3 });
         
-        // 2. Calculamos el siguiente valor de y (Promedio ponderado)
         const y_next = currentY + (h / 6) * (k1 + 2 * k2 + 2 * k3 + k4);
 
         currentStepResult.push({
@@ -175,7 +172,7 @@ export default function RungeKutta() {
                   type: 'scatter',
                   mode: 'lines+markers',
                   name: 'RK4 Approximation',
-                  line: { color: '#16a34a', shape: 'spline' }, // Color verde para diferenciarlo
+                  line: { color: '#16a34a', shape: 'spline' },
                   marker: { color: '#047857', size: 6 }
                 }
               ]}

@@ -7,27 +7,24 @@ import { useMathValidation } from '../../hooks/useMathValidation';
 import ResultsTable from '../math/ResultsTable';
 
 export default function ImprovedEuler() {
-  // 1. Estados iniciales (Ecuación diferencial y parámetros)
   const { equation, errorMessage, setEquation } = useMathValidation("x + y");
   const [x0, setX0] = useState<number>(0);
   const [y0, setY0] = useState<number>(1);
-  const [h, setH] = useState<number>(0.1); // Tamaño del paso
-  const [xf, setXf] = useState<number>(1); // Valor final de x
-  const [errorThreshold, setErrorThreshold] = useState<number>(4); // Decimales para la tabla
+  const [h, setH] = useState<number>(0.1);
+  const [xf, setXf] = useState<number>(1);
+  const [errorThreshold, setErrorThreshold] = useState<number>(4);
 
-  // 2. Interfaz para los resultados de la tabla
   interface stepResult {
     x: number;
     y: number;
-    k1: number; // Pendiente inicial
-    y_pred: number; // Predicción (Euler simple)
-    k2: number; // Pendiente en el punto futuro
-    y_next: number; // Valor corregido (Euler Mejorado)
+    k1: number;
+    y_pred: number;
+    k2: number;
+    y_next: number;
   }
   const [step, setStep] = useState<stepResult[]>([]);
   const [chartData, setChartData] = useState<{ x: number[], y: number[] }>({ x: [], y: [] });
 
-  // 3. Definición de las columnas de la tabla
   const columns = [
     { header: 'i', key: 'i', render: (_: any, idx: number) => idx },
     { header: 'x', key: 'x', render: (val: number) => val.toFixed(errorThreshold) },
@@ -38,7 +35,6 @@ export default function ImprovedEuler() {
     { header: 'y_next', key: 'y_next', render: (val: number) => val.toFixed(errorThreshold) }
   ];
 
-  // 4. Lógica de Euler Mejorado
   const calculate = () => {
     try {
       let currentX = x0;
@@ -47,26 +43,19 @@ export default function ImprovedEuler() {
       const plotX: number[] = [currentX];
       const plotY: number[] = [currentY];
 
-      // Protegemos contra bucles infinitos si el usuario pone un h negativo o xf menor que x0
       if ((h > 0 && xf < x0) || (h < 0 && xf > x0) || h === 0) {
         alert("Parámetros inválidos: Revisa x₀, x_f y el paso h.");
         return;
       }
 
-      // El bucle corre hasta que currentX alcance xf
-      // Usamos una pequeña tolerancia (h/2) para evitar problemas de redondeo de coma flotante
       while ((h > 0 && currentX <= xf + h/2) || (h < 0 && currentX >= xf - h/2)) {
         
-        // 1. Pendiente k1
         const k1 = evaluate(equation, { x: currentX, y: currentY });
         
-        // 2. Euler Simple (Predicción)
         const y_pred = currentY + h * k1;
         
-        // 3. Pendiente k2 (en el punto futuro)
         const k2 = evaluate(equation, { x: currentX + h, y: y_pred });
         
-        // 4. Euler Mejorado (Corrección: Promedio de k1 y k2)
         const y_next = currentY + (h / 2) * (k1 + k2);
 
         currentStepResult.push({
@@ -78,11 +67,9 @@ export default function ImprovedEuler() {
           y_next: y_next
         });
 
-        // Actualizamos para la siguiente vuelta
         currentX += h;
         currentY = y_next;
 
-        // Guardamos para la gráfica
         if ((h > 0 && currentX <= xf + h/2) || (h < 0 && currentX >= xf - h/2)) {
           plotX.push(currentX);
           plotY.push(currentY);
