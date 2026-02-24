@@ -77,7 +77,7 @@ export function StartMenu({ onOpenApp, onClose }: StartMenuProps) {
           <div className="w-10 h-10 bg-gradient-to-br from-[#fff] to-[#ccc] rounded-lg flex items-center justify-center shadow-lg border-2 border-[#235cdc]">
             <User className="w-6 h-6 text-[#0054e3]" />
           </div>
-          <span className="text-white font-bold text-sm drop-shadow-md">User</span>
+          <span className="text-white font-bold text-sm drop-shadow-md">Ana Luisa De León Azpilcueta</span>
         </div>
 
         {/* Main Content */}
